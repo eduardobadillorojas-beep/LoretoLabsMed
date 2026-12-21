@@ -9,6 +9,7 @@ from core import instituciones_sesion
 
 
 urlpatterns = [
+    path("essential/", include("core.urls_essential")),
     path("instituciones/seleccionar/", instituciones_sesion.seleccionar_institucion, name="seleccionar_institucion"),
     path('plataforma/instituciones/', plataforma_views.instituciones_plataforma, name='instituciones_plataforma'),
     path(
