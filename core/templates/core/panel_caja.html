@@ -1,0 +1,99 @@
+﻿<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Loreto One Essential — Caja</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 24px; color: #1f2937; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+    .card { border: 1px solid #d1d5db; border-radius: 8px; padding: 16px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 16px; font-size: 14px; }
+    th, td { border: 1px solid #e5e7eb; padding: 8px; text-align: left; }
+    input[type="text"], input[type="number"] { width: 100%; padding: 6px; margin: 4px 0 10px; box-sizing: border-box; }
+    button { padding: 8px 14px; cursor: pointer; }
+    .msg { padding: 10px; background: #eef2ff; border-left: 4px solid #3730a3; margin-bottom: 12px; }
+  </style>
+</head>
+<body>
+  <h1>Loreto One Essential — Caja y Cortes</h1>
+  {% if messages %}
+    {% for m in messages %}<div class="msg">{{ m }}</div>{% endfor %}
+  {% endif %}
+
+  {% if corte_abierta %}
+    <div class="grid">
+      <div class="card">
+        <h3>Corte abierto: {{ corte_abierta.folio }}</h3>
+        <p>Fondo inicial: <strong>${{ corte_abierta.fondo_inicial }}</strong></p>
+        <p>Total cobros: <strong>${{ corte_abierta.total_cobros }}</strong></p>
+        <p>Retiros efectivo: <strong>${{ corte_abierta.total_retiros_efectivo }}</strong></p>
+        <p>Efectivo esperado: <strong>${{ esperado_abierta }}</strong></p>
+        <p><a href="{% url 'essential_ticket_corte_pdf' corte_abierta.id %}" target="_blank">Ver ticket PDF</a></p>
+      </div>
+
+      <form class="card" method="post" action="{% url 'essential_cobro_caja' %}">
+        {% csrf_token %}
+        <h3>Registrar cobro</h3>
+        <label>ID Paciente (opcional si hay uno en la clinica)</label>
+        <input type="number" min="1" name="paciente_id" placeholder="Ej. 1">
+        <label>Monto total (MXN)</label>
+        <input type="number" step="0.01" min="0.01" name="monto_total" required>
+        <label>Monto recibido (MXN)</label>
+        <input type="number" step="0.01" min="0.00" name="monto_recibido" placeholder="Igual al total si vacio">
+        <label>Forma de pago</label>
+        <input type="text" name="forma_pago" value="EFECTIVO">
+        <label>Referencia</label>
+        <input type="text" name="referencia" placeholder="Opcional">
+        <button type="submit">Registrar cobro</button>
+      </form>
+
+      <form class="card" method="post" action="{% url 'essential_retiro_caja' %}">
+        {% csrf_token %}
+        <h3>Registrar retiro / egreso</h3>
+        <input type="hidden" name="corte_id" value="{{ corte_abierta.id }}">
+        <label>Monto (MXN)</label>
+        <input type="number" step="0.01" min="0.01" name="monto" required>
+        <label>Motivo / soporte</label>
+        <input type="text" name="motivo" placeholder="Compra de insumos o soporte" required>
+        <button type="submit">Registrar retiro</button>
+      </form>
+
+      <form class="card" method="post" action="{% url 'essential_cierre_caja' %}">
+        {% csrf_token %}
+        <h3>Cerrar corte</h3>
+        <input type="hidden" name="corte_id" value="{{ corte_abierta.id }}">
+        <label>Efectivo contado (MXN)</label>
+        <input type="number" step="0.01" min="0.00" name="efectivo_contado" value="{{ esperado_abierta }}" required>
+        <label>Observaciones</label>
+        <input type="text" name="observaciones" placeholder="Cierre de turno">
+        <label><input type="checkbox" name="doble_confirmacion" checked> Doble confirmacion</label><br><br>
+        <button type="submit">Cerrar corte</button>
+      </form>
+    </div>
+  {% else %}
+    <p>No hay corte en estado ABIERTA actualmente.</p>
+  {% endif %}
+
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th><th>Folio</th><th>Estado</th><th>Fondo</th><th>Cobros</th><th>Retiros</th><th>Diferencia</th><th>PDF</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for c in cortes %}
+      <tr>
+        <td>{{ c.id }}</td>
+        <td>{{ c.folio }}</td>
+        <td>{{ c.estado }}</td>
+        <td>{{ c.fondo_inicial }}</td>
+        <td>{{ c.total_cobros }}</td>
+        <td>{{ c.total_retiros_efectivo }}</td>
+        <td>{{ c.diferencia }}</td>
+        <td><a href="{% url 'essential_ticket_corte_pdf' c.id %}" target="_blank">PDF</a></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</body>
+</html>

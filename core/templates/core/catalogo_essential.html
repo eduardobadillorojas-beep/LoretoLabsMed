@@ -1,0 +1,41 @@
+﻿<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Loreto One Essential — Catalogo</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 24px; color: #1f2937; }
+    form { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+    input, select, button { padding: 8px; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { border: 1px solid #e5e7eb; padding: 8px; text-align: left; }
+  </style>
+</head>
+<body>
+  <h1>Catalogo TipoEstudio ({{ total_mostrados }} mostrados)</h1>
+  <p><a href="{% url 'essential_panel_caja' %}">Volver a Caja</a></p>
+  <form method="get">
+    <input type="text" name="q" value="{{ q }}" placeholder="Buscar codigo o nombre...">
+    <input type="text" name="modalidad" value="{{ modalidad }}" placeholder="Modalidad (ej. RX, TC)">
+    <label><input type="checkbox" name="todos" value="1" {% if not solo_activos %}checked{% endif %}> Incluir inactivos</label>
+    <button type="submit">Filtrar</button>
+  </form>
+  <table>
+    <thead>
+      <tr><th>ID</th><th>Codigo</th><th>Nombre</th><th>Modalidad</th><th>Tiempo (min)</th><th>Activo</th></tr>
+    </thead>
+    <tbody>
+      {% for it in items %}
+      <tr>
+        <td>{{ it.id }}</td>
+        <td>{{ it.codigo }}</td>
+        <td>{{ it.nombre }}</td>
+        <td>{{ it.modalidad }}</td>
+        <td>{{ it.tiempo_estimado }}</td>
+        <td>{{ it.activo }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</body>
+</html>
