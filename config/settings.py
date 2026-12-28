@@ -1,14 +1,14 @@
 
 """
-Django settings for Loreto One.
+Django settings for LoretoOne.
 
 Development:
     SQLite + local file storage.
 
 Production:
     PostgreSQL + HTTPS.
-    Local file storage for initial Essential deployment.
-    Cloudflare R2 can be enabled later through environment variables.
+    Local file storage for initial deployment.
+    Cloudflare R2 can be enabled through environment variables.
 """
 
 from pathlib import Path
@@ -159,7 +159,7 @@ INSTALLED_APPS = [
     # Almacenamiento compatible con S3 / Cloudflare R2.
     "storages",
 
-    # Aplicaciones de Loreto One.
+    # Aplicaciones de LoretoOne.
     "core",
     "pacientes",
     "recepcion",
@@ -293,12 +293,6 @@ AUTH_PASSWORD_VALIDATORS = [
     {
         "NAME": (
             "django.contrib.auth.password_validation."
-            "CommonPasswordValidator"
-        ),
-    },
-    {
-        "NAME": (
-            "django.contrib.auth.password_validation."
             "NumericPasswordValidator"
         ),
     },
@@ -339,7 +333,7 @@ STORAGES_STATIC = {
 # ============================================================
 
 # R2 es opcional en esta etapa.
-# Essential utiliza almacenamiento local inicialmente.
+# El almacenamiento local es temporal.
 # No habilitar adjuntos clínicos hasta tener almacenamiento
 # persistente y respaldos configurados.
 
@@ -354,10 +348,6 @@ if all([
     R2_BUCKET,
     R2_ENDPOINT,
 ]):
-    DEFAULT_FILE_STORAGE = (
-        "storages.backends.s3.S3Storage"
-    )
-
     STORAGES_DEFAULT = {
         "BACKEND": "storages.backends.s3.S3Storage",
         "OPTIONS": {
