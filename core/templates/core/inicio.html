@@ -1,294 +1,736 @@
+
+{% load static %}
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#071426">
 
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
+    <title>LoretoOne | Gestión inteligente para instituciones de salud</title>
 
-    <meta
-        name="description"
-        content="Loreto One, plataforma de software para la gestión médica, hospitalaria e imagenología."
-    >
-
-    <title>Loreto One</title>
+    <meta name="description" content="Conoce LoretoOne, una plataforma de gestión para instituciones de salud. Organiza procesos médicos, administrativos y operativos.">
 
     <style>
         :root {
-            --fondo: #0F172A;
-            --fondo-secundario: #111C31;
-            --azul: #2563EB;
-            --azul-claro: #38BDF8;
-            --turquesa: #22D3EE;
-            --blanco: #FFFFFF;
-            --texto-secundario: #CBD5E1;
-            --texto-suave: #94A3B8;
-            --borde: #334155;
+            --bg: #071426;
+            --bg-soft: #0b1c32;
+            --surface: #10243d;
+            --surface-light: #152d49;
+            --blue: #3285f6;
+            --cyan: #48c6e8;
+            --white: #f4f8ff;
+            --muted: #a8b8cb;
+            --border: rgba(255,255,255,.10);
+            --green: #55d6a1;
         }
 
         * {
             box-sizing: border-box;
+            margin: 0;
+            padding: 0;
         }
 
         html {
-            min-height: 100%;
+            scroll-behavior: smooth;
         }
 
         body {
-            min-height: 100vh;
-            margin: 0;
-            padding: 24px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            overflow-x: hidden;
-            font-family:
-                Inter,
-                Arial,
-                Helvetica,
-                sans-serif;
-            color: var(--blanco);
-            background:
-                radial-gradient(
-                    circle at 50% 20%,
-                    rgba(37, 99, 235, 0.16),
-                    transparent 32%
-                ),
-                radial-gradient(
-                    circle at 80% 80%,
-                    rgba(34, 211, 238, 0.08),
-                    transparent 30%
-                ),
-                var(--fondo);
-        }
-
-        .decoracion {
-            position: fixed;
-            width: 420px;
-            height: 420px;
-            border-radius: 50%;
-            filter: blur(100px);
-            opacity: 0.12;
-            pointer-events: none;
-        }
-
-        .decoracion-uno {
-            top: -220px;
-            left: -180px;
-            background: var(--azul);
-        }
-
-        .decoracion-dos {
-            right: -220px;
-            bottom: -240px;
-            background: var(--turquesa);
-        }
-
-        .pagina {
-            position: relative;
-            z-index: 1;
-            width: 100%;
-            max-width: 900px;
-            min-height: calc(100vh - 48px);
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .principal {
-            width: 100%;
-            flex: 1;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
-
-        .contenido {
-            width: 100%;
-            max-width: 720px;
-            padding: 40px 24px;
-            text-align: center;
-            animation: aparecer 0.7s ease-out;
-        }
-
-        .logo-simbolo {
-            width: 124px;
-            height: 124px;
-            margin: 0 auto 26px;
-            filter:
-                drop-shadow(
-                    0 18px 30px rgba(37, 99, 235, 0.22)
-                );
-        }
-
-        .logo-simbolo svg {
-            display: block;
-            width: 100%;
-            height: 100%;
-        }
-
-        .marca {
-            margin: 0;
-            font-size: clamp(44px, 8vw, 72px);
-            line-height: 1;
-            letter-spacing: -3px;
-            font-weight: 750;
-        }
-
-        .marca-loreto {
-            color: var(--blanco);
-        }
-
-        .marca-one {
-            background: linear-gradient(
-                100deg,
-                var(--turquesa),
-                var(--azul-claro),
-                var(--azul)
-            );
-            background-clip: text;
-            -webkit-background-clip: text;
-            color: transparent;
-        }
-
-        .descripcion {
-            max-width: 620px;
-            margin: 24px auto 0;
-            color: var(--texto-secundario);
-            font-size: clamp(17px, 2.5vw, 21px);
+            font-family: Inter, "Segoe UI", Arial, sans-serif;
+            background: var(--bg);
+            color: var(--white);
             line-height: 1.65;
         }
 
-        .acciones {
-            margin-top: 36px;
-            display: flex;
-            justify-content: center;
+        a {
+            color: inherit;
+            text-decoration: none;
         }
 
-        .btn-login {
-            min-width: 190px;
+        button {
+            font: inherit;
+        }
+
+        .container {
+            width: min(1160px, 90%);
+            margin: auto;
+        }
+
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(7,20,38,.92);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-content {
+            min-height: 76px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 25px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            font-size: 24px;
+            font-weight: 800;
+            letter-spacing: -.8px;
+        }
+
+        .brand-mark {
+            width: 38px;
+            height: 38px;
+            border-radius: 11px;
+            background: linear-gradient(135deg, var(--blue), var(--cyan));
+            display: grid;
+            place-items: center;
+            font-weight: 900;
+            color: white;
+        }
+
+        .brand span:last-child {
+            color: var(--cyan);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .nav-links a:hover {
+            color: white;
+        }
+
+        .btn {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 10px;
-            padding: 14px 24px;
-            border: 1px solid rgba(56, 189, 248, 0.35);
+            gap: 9px;
+            padding: 13px 22px;
             border-radius: 9px;
-            color: var(--blanco);
-            background: linear-gradient(
-                135deg,
-                var(--azul),
-                #0284C7
-            );
-            box-shadow:
-                0 14px 32px rgba(37, 99, 235, 0.25);
-            text-decoration: none;
-            font-size: 16px;
             font-weight: 700;
-            transition:
-                transform 0.2s ease,
-                box-shadow 0.2s ease,
-                filter 0.2s ease;
+            font-size: 14px;
+            transition: .2s ease;
+            cursor: pointer;
+            border: 1px solid transparent;
         }
 
-        .btn-login:hover {
+        .btn-primary {
+            background: linear-gradient(110deg, #2877ed, #31a9e4);
+            color: white;
+            box-shadow: 0 8px 28px rgba(40,119,237,.22);
+        }
+
+        .btn-primary:hover {
             transform: translateY(-2px);
-            box-shadow:
-                0 18px 38px rgba(37, 99, 235, 0.35);
-            filter: brightness(1.08);
+            box-shadow: 0 12px 32px rgba(40,119,237,.34);
         }
 
-        .btn-login:active {
-            transform: translateY(0);
+        .btn-outline {
+            border-color: var(--border);
+            color: white;
+            background: rgba(255,255,255,.03);
         }
 
-        .btn-icono {
-            width: 19px;
-            height: 19px;
-            flex-shrink: 0;
+        .btn-outline:hover {
+            background: rgba(255,255,255,.08);
         }
 
-        .pie {
-            width: 100%;
-            padding: 22px 12px 4px;
-            display: flex;
-            justify-content: center;
+        .hero {
+            position: relative;
+            overflow: hidden;
+            padding: 105px 0 100px;
+            background:
+                radial-gradient(ellipse at 78% 30%, rgba(37,121,222,.22), transparent 38%),
+                radial-gradient(ellipse at 10% 80%, rgba(43,174,211,.10), transparent 35%);
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.05fr .95fr;
             align-items: center;
-            gap: 10px;
+            gap: 65px;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            color: var(--cyan);
+            background: rgba(72,198,232,.09);
+            border: 1px solid rgba(72,198,232,.2);
+            padding: 7px 13px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 25px;
+        }
+
+        .eyebrow-dot {
+            width: 7px;
+            height: 7px;
+            background: var(--green);
+            border-radius: 50%;
+        }
+
+        h1 {
+            font-size: clamp(38px, 5vw, 62px);
+            line-height: 1.08;
+            letter-spacing: -2.5px;
+            margin-bottom: 24px;
+        }
+
+        h1 span {
+            color: var(--cyan);
+        }
+
+        .hero-description {
+            font-size: 17px;
+            color: var(--muted);
+            max-width: 570px;
+            margin-bottom: 32px;
+        }
+
+        .hero-actions {
+            display: flex;
             flex-wrap: wrap;
-            color: var(--texto-suave);
-            font-size: 13px;
+            gap: 13px;
+            margin-bottom: 28px;
+        }
+
+        .hero-note {
+            font-size: 12px;
+            color: #92a7bd;
+        }
+
+        .hero-visual {
+            position: relative;
+            padding: 18px;
+            border-radius: 20px;
+            background: linear-gradient(145deg, rgba(31,67,105,.8), rgba(10,29,51,.9));
+            border: 1px solid rgba(255,255,255,.13);
+            box-shadow: 0 25px 80px rgba(0,0,0,.3);
+        }
+
+        .dashboard {
+            background: #f4f7fb;
+            color: #182a40;
+            border-radius: 12px;
+            overflow: hidden;
+            min-height: 330px;
+        }
+
+        .dash-top {
+            height: 48px;
+            background: #fff;
+            border-bottom: 1px solid #e5ebf2;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 17px;
+            font-size: 11px;
+            font-weight: 800;
+        }
+
+        .dash-dots {
+            display: flex;
+            gap: 5px;
+        }
+
+        .dash-dots i {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #cbd6e3;
+        }
+
+        .dash-body {
+            padding: 20px;
+        }
+
+        .dash-title {
+            font-size: 16px;
+            font-weight: 800;
+            margin-bottom: 4px;
+        }
+
+        .dash-subtitle {
+            font-size: 10px;
+            color: #8493a5;
+            margin-bottom: 18px;
+        }
+
+        .dash-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 9px;
+        }
+
+        .dash-stat {
+            background: white;
+            border: 1px solid #e7edf4;
+            border-radius: 8px;
+            padding: 13px 10px;
+        }
+
+        .dash-stat small {
+            display: block;
+            color: #8392a4;
+            font-size: 9px;
+        }
+
+        .dash-stat strong {
+            display: block;
+            font-size: 20px;
+            color: #1d426b;
+            margin-top: 5px;
+        }
+
+        .dash-list {
+            background: white;
+            margin-top: 13px;
+            border-radius: 8px;
+            padding: 14px;
+        }
+
+        .dash-list-title {
+            font-size: 11px;
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+
+        .dash-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid #edf1f6;
+            padding: 9px 0;
+            font-size: 10px;
+            color: #607187;
+        }
+
+        .dash-tag {
+            padding: 4px 7px;
+            border-radius: 5px;
+            background: #e6f7f0;
+            color: #23845c;
+            font-size: 9px;
+            font-weight: 700;
+        }
+
+        .section {
+            padding: 90px 0;
+        }
+
+        .section-alt {
+            background: var(--bg-soft);
+        }
+
+        .section-heading {
+            max-width: 730px;
+            margin: 0 auto 48px;
             text-align: center;
         }
 
-        .separador {
-            color: var(--borde);
+        .section-label {
+            color: var(--cyan);
+            text-transform: uppercase;
+            letter-spacing: 1.8px;
+            font-size: 11px;
+            font-weight: 800;
+            margin-bottom: 13px;
         }
 
-        @keyframes aparecer {
-            from {
-                opacity: 0;
-                transform: translateY(14px);
+        h2 {
+            font-size: clamp(29px, 4vw, 42px);
+            line-height: 1.2;
+            letter-spacing: -1px;
+            margin-bottom: 16px;
+        }
+
+        .section-heading p {
+            color: var(--muted);
+            font-size: 15px;
+        }
+
+        .problems-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 17px;
+        }
+
+        .problem-card {
+            padding: 25px;
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            background: rgba(255,255,255,.025);
+            transition: .2s ease;
+        }
+
+        .problem-card:hover {
+            border-color: rgba(72,198,232,.4);
+            transform: translateY(-3px);
+        }
+
+        .problem-icon {
+            width: 43px;
+            height: 43px;
+            display: grid;
+            place-items: center;
+            border-radius: 11px;
+            background: rgba(50,133,246,.13);
+            color: var(--cyan);
+            font-size: 20px;
+            margin-bottom: 18px;
+        }
+
+        .problem-card h3 {
+            font-size: 17px;
+            margin-bottom: 10px;
+        }
+
+        .problem-card p {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .solution-grid {
+            display: grid;
+            grid-template-columns: .85fr 1.15fr;
+            gap: 65px;
+            align-items: center;
+        }
+
+        .solution-copy h2 {
+            margin-bottom: 20px;
+        }
+
+        .solution-copy p {
+            color: var(--muted);
+            margin-bottom: 17px;
+            font-size: 15px;
+        }
+
+        .solution-list {
+            display: grid;
+            gap: 17px;
+        }
+
+        .solution-item {
+            display: flex;
+            gap: 15px;
+            padding: 18px;
+            border: 1px solid var(--border);
+            border-radius: 11px;
+            background: rgba(255,255,255,.025);
+        }
+
+        .check {
+            flex: 0 0 27px;
+            height: 27px;
+            border-radius: 8px;
+            display: grid;
+            place-items: center;
+            background: rgba(85,214,161,.13);
+            color: var(--green);
+            font-weight: 800;
+        }
+
+        .solution-item h3 {
+            font-size: 15px;
+            margin-bottom: 4px;
+        }
+
+        .solution-item p {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .areas-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+        }
+
+        .area-card {
+            padding: 25px 20px;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            border-radius: 12px;
+        }
+
+        .area-number {
+            color: var(--cyan);
+            font-size: 12px;
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+
+        .area-card h3 {
+            font-size: 17px;
+            margin-bottom: 10px;
+        }
+
+        .area-card p {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .plans-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            align-items: stretch;
+        }
+
+        .plan-card {
+            padding: 29px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .plan-featured {
+            border-color: rgba(72,198,232,.65);
+            background: linear-gradient(160deg, #142f50, #0d2038);
+            box-shadow: 0 15px 45px rgba(0,0,0,.15);
+        }
+
+        .plan-status {
+            color: var(--cyan);
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+        }
+
+        .plan-card h3 {
+            font-size: 23px;
+            margin-bottom: 10px;
+        }
+
+        .plan-price {
+            font-size: 34px;
+            font-weight: 800;
+            margin: 8px 0;
+            letter-spacing: -1px;
+        }
+
+        .plan-price small {
+            font-size: 12px;
+            font-weight: 400;
+            color: var(--muted);
+            letter-spacing: 0;
+        }
+
+        .plan-description {
+            min-height: 70px;
+            color: var(--muted);
+            font-size: 13px;
+            margin: 12px 0 22px;
+        }
+
+        .plan-card .btn {
+            margin-top: auto;
+        }
+
+        .plan-coming {
+            color: #c4d1df;
+            font-size: 12px;
+            border-top: 1px solid var(--border);
+            padding-top: 15px;
+            margin-top: 12px;
+        }
+
+        .trial {
+            padding: 75px 0;
+            background:
+                radial-gradient(ellipse at 50% 0%, rgba(45,135,235,.25), transparent 65%),
+                #0b1d34;
+        }
+
+        .trial-content {
+            max-width: 760px;
+            margin: auto;
+            text-align: center;
+        }
+
+        .trial-content h2 {
+            font-size: clamp(31px, 4vw, 45px);
+        }
+
+        .trial-content p {
+            color: var(--muted);
+            margin: 15px auto 25px;
+            max-width: 620px;
+        }
+
+        .trial-points {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px 25px;
+            margin: 25px 0 30px;
+            color: #d5e2f1;
+            font-size: 13px;
+        }
+
+        .trial-points span::before {
+            content: "✓";
+            color: var(--green);
+            font-weight: 800;
+            margin-right: 7px;
+        }
+
+        .faq-grid {
+            max-width: 800px;
+            margin: auto;
+            display: grid;
+            gap: 12px;
+        }
+
+        .faq-item {
+            padding: 20px 22px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+        }
+
+        .faq-item h3 {
+            font-size: 15px;
+            margin-bottom: 7px;
+        }
+
+        .faq-item p {
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        .footer {
+            padding: 35px 0;
+            background: #050f1d;
+            border-top: 1px solid var(--border);
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .footer p {
+            font-size: 12px;
+            color: #8395aa;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 20px;
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        .disclaimer {
+            color: #8395aa;
+            font-size: 11px;
+            text-align: center;
+            margin-top: 24px;
+        }
+
+        @media (max-width: 900px) {
+            .hero-grid,
+            .solution-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
             }
 
-            to {
-                opacity: 1;
-                transform: translateY(0);
+            .hero {
+                padding: 75px 0;
+            }
+
+            .hero-visual {
+                max-width: 620px;
+            }
+
+            .areas-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .problems-grid {
+                grid-template-columns: repeat(2, 1fr);
             }
         }
 
-        @media (max-width: 600px) {
-            body {
-                padding: 16px;
+        @media (max-width: 650px) {
+            .nav-content {
+                min-height: 66px;
             }
 
-            .pagina {
-                min-height: calc(100vh - 32px);
+            .nav-links {
+                gap: 12px;
+                font-size: 12px;
             }
 
-            .contenido {
-                padding: 30px 5px;
-            }
-
-            .logo-simbolo {
-                width: 102px;
-                height: 102px;
-                margin-bottom: 22px;
-            }
-
-            .marca {
-                letter-spacing: -2px;
-            }
-
-            .descripcion {
-                font-size: 17px;
-            }
-
-            .btn-login {
-                width: 100%;
-                max-width: 320px;
-            }
-
-            .separador {
+            .nav-links .nav-extra {
                 display: none;
             }
 
-            .pie {
-                flex-direction: column;
-                gap: 4px;
-            }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            .contenido {
-                animation: none;
+            .nav-content > .btn {
+                padding: 9px 12px;
+                font-size: 12px;
             }
 
-            .btn-login {
-                transition: none;
+            .brand {
+                font-size: 20px;
+            }
+
+            .hero {
+                padding: 65px 0;
+            }
+
+            .hero-description {
+                font-size: 15px;
+            }
+
+            .problems-grid,
+            .areas-grid,
+            .plans-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section {
+                padding: 65px 0;
+            }
+
+            .plan-description {
+                min-height: auto;
+            }
+
+            .dash-stats {
+                gap: 5px;
+            }
+
+            .dash-stat {
+                padding: 9px 6px;
+            }
+
+            .dash-stat strong {
+                font-size: 16px;
             }
         }
     </style>
@@ -296,213 +738,553 @@
 
 <body>
 
-    <div class="decoracion decoracion-uno"></div>
-    <div class="decoracion decoracion-dos"></div>
+<header class="navbar">
+    <div class="container nav-content">
 
-    <div class="pagina">
+        <a href="/" class="brand">
+            <span class="brand-mark">L</span>
+            <span>Loreto<span>One</span></span>
+        </a>
 
-        <main class="principal">
+        <nav class="nav-links">
+            <a href="#problemas">Problemas</a>
+            <a href="#soluciones">Soluciones</a>
+            <a href="#planes">Planes</a>
+            <a href="#nosotros" class="nav-extra">Nosotros</a>
+        </nav>
 
-            <section class="contenido">
+        <a href="/login/" class="btn btn-outline">Iniciar sesión</a>
 
-                <div
-                    class="logo-simbolo"
-                    aria-label="Logotipo de Loreto One"
-                >
-                    <svg
-                        viewBox="0 0 160 160"
-                        xmlns="http://www.w3.org/2000/svg"
-                        role="img"
-                        aria-labelledby="titulo-logo"
-                    >
-                        <title id="titulo-logo">
-                            Loreto One
-                        </title>
+    </div>
+</header>
 
-                        <defs>
-                            <linearGradient
-                                id="gradiente-logo"
-                                x1="15%"
-                                y1="10%"
-                                x2="85%"
-                                y2="90%"
-                            >
-                                <stop
-                                    offset="0%"
-                                    stop-color="#22D3EE"
-                                />
+<main>
 
-                                <stop
-                                    offset="45%"
-                                    stop-color="#0891B2"
-                                />
+    <section class="hero">
+        <div class="container hero-grid">
 
-                                <stop
-                                    offset="72%"
-                                    stop-color="#2563EB"
-                                />
-
-                                <stop
-                                    offset="100%"
-                                    stop-color="#1E3A8A"
-                                />
-                            </linearGradient>
-
-                            <linearGradient
-                                id="brillo-logo"
-                                x1="0%"
-                                y1="0%"
-                                x2="100%"
-                                y2="100%"
-                            >
-                                <stop
-                                    offset="0%"
-                                    stop-color="#5EEAD4"
-                                    stop-opacity="0.9"
-                                />
-
-                                <stop
-                                    offset="100%"
-                                    stop-color="#38BDF8"
-                                    stop-opacity="0"
-                                />
-                            </linearGradient>
-                        </defs>
-
-                        <path
-                            d="
-                                M80 10
-                                C86 10 91 12 96 15
-                                L131 35
-                                C141 41 147 51 147 63
-                                L147 98
-                                C147 110 141 120 131 126
-                                L96 146
-                                C86 152 74 152 64 146
-                                L29 126
-                                C19 120 13 110 13 98
-                                L13 63
-                                C13 51 19 41 29 35
-                                L64 15
-                                C69 12 74 10 80 10
-                                Z
-
-                                M80 47
-                                C76 47 72 48 69 50
-                                L54 59
-                                C48 62 45 68 45 75
-                                L45 87
-                                C45 94 48 100 54 103
-                                L69 112
-                                C76 116 84 116 91 112
-                                L106 103
-                                C112 100 115 94 115 87
-                                L115 75
-                                C115 68 112 62 106 59
-                                L91 50
-                                C88 48 84 47 80 47
-                                Z
-                            "
-                            fill="url(#gradiente-logo)"
-                            fill-rule="evenodd"
-                        />
-
-                        <path
-                            d="
-                                M45 23
-                                C57 16 67 11 80 10
-                                C91 10 101 15 110 20
-                                C106 33 97 42 85 47
-                                C74 51 61 50 50 44
-                                C43 40 38 35 35 31
-                                Z
-                            "
-                            fill="url(#brillo-logo)"
-                            opacity="0.65"
-                        />
-
-                        <path
-                            d="
-                                M21 112
-                                C33 103 45 99 57 101
-                                C68 103 77 109 82 118
-                                C86 126 87 136 84 149
-                                C77 150 70 149 64 146
-                                L29 126
-                                C24 123 21 119 18 115
-                                Z
-                            "
-                            fill="#2563EB"
-                            opacity="0.75"
-                        />
-                    </svg>
+            <div>
+                <div class="eyebrow">
+                    <span class="eyebrow-dot"></span>
+                    Tecnología para el sector salud
                 </div>
 
-                <h1 class="marca">
-                    <span class="marca-loreto">Loreto</span><span class="marca-one">One</span>
+                <h1>
+                    Tu institución de salud tiene suficientes problemas.
+                    <span>Administrarla no debería ser uno más.</span>
                 </h1>
 
-                <p class="descripcion">
-                    Plataforma de software para la gestión médica,
-                    hospitalaria e imagenología.
+                <p class="hero-description">
+                    LoretoOne es una plataforma de gestión diseñada para
+                    ayudar a organizar las actividades administrativas,
+                    médicas y operativas de instituciones de salud.
+                    Menos información dispersa. Más organización para
+                    el trabajo de todos los días.
                 </p>
 
-                <div class="acciones">
-                    <a
-                        href="{% url 'login' %}"
-                        class="btn-login"
-                    >
-                        <svg
-                            class="btn-icono"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            xmlns="http://www.w3.org/2000/svg"
-                            aria-hidden="true"
-                        >
-                            <path
-                                d="M8 11V8a4 4 0 1 1 8 0v3"
-                                stroke="currentColor"
-                                stroke-width="2"
-                                stroke-linecap="round"
-                            />
+                <div class="hero-actions">
+                    <a href="#prueba" class="btn btn-primary">
+                        Conocer la prueba gratuita →
+                    </a>
 
-                            <rect
-                                x="5"
-                                y="11"
-                                width="14"
-                                height="10"
-                                rx="2"
-                                stroke="currentColor"
-                                stroke-width="2"
-                            />
-
-                            <path
-                                d="M12 15v2"
-                                stroke="currentColor"
-                                stroke-width="2"
-                                stroke-linecap="round"
-                            />
-                        </svg>
-
-                        Iniciar sesión
+                    <a href="#soluciones" class="btn btn-outline">
+                        Descubrir LoretoOne
                     </a>
                 </div>
 
-            </section>
+                <p class="hero-note">
+                    LoretoOne Essential · $149 MXN al mes · 14 días de prueba gratuita
+                </p>
+            </div>
 
-        </main>
+            <div class="hero-visual">
+                <div class="dashboard">
 
-        <footer class="pie">
-            <span>Versión 0.1.0</span>
+                    <div class="dash-top">
+                        <span>LORETOONE · PANEL DE GESTIÓN</span>
+                        <div class="dash-dots">
+                            <i></i><i></i><i></i>
+                        </div>
+                    </div>
 
-            <span class="separador">•</span>
+                    <div class="dash-body">
+                        <div class="dash-title">Una gestión más organizada</div>
+                        <div class="dash-subtitle">
+                            Representación conceptual de áreas de trabajo
+                        </div>
 
-            <span>
-                © 2026 Loreto Labs
-            </span>
-        </footer>
+                        <div class="dash-stats">
+                            <div class="dash-stat">
+                                <small>Pacientes</small>
+                                <strong>Gestión</strong>
+                            </div>
+
+                            <div class="dash-stat">
+                                <small>Operaciones</small>
+                                <strong>Control</strong>
+                            </div>
+
+                            <div class="dash-stat">
+                                <small>Información</small>
+                                <strong>Orden</strong>
+                            </div>
+                        </div>
+
+                        <div class="dash-list">
+                            <div class="dash-list-title">
+                                Áreas de trabajo
+                            </div>
+
+                            <div class="dash-row">
+                                <span>Recepción y pacientes</span>
+                                <span class="dash-tag">Gestión</span>
+                            </div>
+
+                            <div class="dash-row">
+                                <span>Actividades médicas</span>
+                                <span class="dash-tag">Organización</span>
+                            </div>
+
+                            <div class="dash-row">
+                                <span>Procesos de radiología</span>
+                                <span class="dash-tag">Seguimiento</span>
+                            </div>
+
+                            <div class="dash-row">
+                                <span>Administración</span>
+                                <span class="dash-tag">Control</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="section section-alt" id="problemas">
+        <div class="container">
+
+            <div class="section-heading">
+                <div class="section-label">El desafío cotidiano</div>
+
+                <h2>La atención médica no debería complicarse por una mala organización.</h2>
+
+                <p>
+                    Detrás de cada institución existen tareas, registros,
+                    personas y procesos que necesitan funcionar en conjunto.
+                    Cuando la información se dispersa, el trabajo se vuelve
+                    más complicado.
+                </p>
+            </div>
+
+            <div class="problems-grid">
+
+                <article class="problem-card">
+                    <div class="problem-icon">▤</div>
+                    <h3>Información dispersa</h3>
+                    <p>
+                        Datos repartidos entre libretas, documentos,
+                        hojas de cálculo y diferentes herramientas,
+                        dificultando su consulta y seguimiento.
+                    </p>
+                </article>
+
+                <article class="problem-card">
+                    <div class="problem-icon">⌛</div>
+                    <h3>Procesos que consumen tiempo</h3>
+                    <p>
+                        Actividades administrativas repetitivas que
+                        dificultan mantener el ritmo de trabajo
+                        de una institución.
+                    </p>
+                </article>
+
+                <article class="problem-card">
+                    <div class="problem-icon">⇄</div>
+                    <h3>Falta de coordinación</h3>
+                    <p>
+                        Recepción, personal médico y radiología necesitan
+                        organizar sus actividades y compartir información
+                        de manera ordenada.
+                    </p>
+                </article>
+
+                <article class="problem-card">
+                    <div class="problem-icon">⌕</div>
+                    <h3>Seguimiento complicado</h3>
+                    <p>
+                        Encontrar registros anteriores y consultar
+                        información puede convertirse en una tarea
+                        innecesariamente lenta.
+                    </p>
+                </article>
+
+                <article class="problem-card">
+                    <div class="problem-icon">▦</div>
+                    <h3>Control administrativo limitado</h3>
+                    <p>
+                        La falta de una visión organizada de los
+                        movimientos y actividades dificulta el
+                        seguimiento de la operación.
+                    </p>
+                </article>
+
+                <article class="problem-card">
+                    <div class="problem-icon">↗</div>
+                    <h3>Dificultad para crecer</h3>
+                    <p>
+                        Cuando aumenta el volumen de trabajo,
+                        los procesos manuales pueden convertirse
+                        en un obstáculo para la organización.
+                    </p>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="soluciones">
+        <div class="container solution-grid">
+
+            <div class="solution-copy">
+                <div class="section-label">Una plataforma, distintas áreas</div>
+
+                <h2>Organiza el trabajo. Conecta los procesos. Recupera el control.</h2>
+
+                <p>
+                    LoretoOne busca reunir herramientas de gestión
+                    en un entorno digital que facilite la organización
+                    de las actividades de una institución de salud.
+                </p>
+
+                <p>
+                    Su desarrollo parte de las necesidades reales
+                    de operación: desde el registro de pacientes
+                    hasta el seguimiento de actividades y procesos
+                    administrativos.
+                </p>
+
+                <a href="#planes" class="btn btn-primary">
+                    Conocer los planes →
+                </a>
+            </div>
+
+            <div class="solution-list">
+
+                <div class="solution-item">
+                    <div class="check">✓</div>
+                    <div>
+                        <h3>Información más organizada</h3>
+                        <p>
+                            Facilitar la consulta y administración
+                            de registros dentro de la plataforma.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="solution-item">
+                    <div class="check">✓</div>
+                    <div>
+                        <h3>Procesos mejor estructurados</h3>
+                        <p>
+                            Apoyar la organización de actividades
+                            administrativas y operativas.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="solution-item">
+                    <div class="check">✓</div>
+                    <div>
+                        <h3>Herramientas para distintas áreas</h3>
+                        <p>
+                            Integrar en un mismo entorno funciones
+                            orientadas a las necesidades de cada área.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="solution-item">
+                    <div class="check">✓</div>
+                    <div>
+                        <h3>Una plataforma en evolución</h3>
+                        <p>
+                            Desarrollo continuo para ampliar
+                            las herramientas y capacidades disponibles.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="section section-alt">
+        <div class="container">
+
+            <div class="section-heading">
+                <div class="section-label">Un entorno de trabajo integrado</div>
+
+                <h2>Diseñado alrededor de las áreas que hacen funcionar una institución.</h2>
+
+                <p>
+                    Cada área tiene necesidades diferentes.
+                    LoretoOne busca facilitar su organización
+                    desde una misma plataforma.
+                </p>
+            </div>
+
+            <div class="areas-grid">
+
+                <article class="area-card">
+                    <div class="area-number">01 / RECEPCIÓN</div>
+                    <h3>Atención y registro</h3>
+                    <p>
+                        Organización del registro de pacientes,
+                        citas y actividades de recepción.
+                    </p>
+                </article>
+
+                <article class="area-card">
+                    <div class="area-number">02 / MÉDICA</div>
+                    <h3>Gestión médica</h3>
+                    <p>
+                        Herramientas para apoyar la consulta
+                        de información y las actividades clínicas.
+                    </p>
+                </article>
+
+                <article class="area-card">
+                    <div class="area-number">03 / RADIOLOGÍA</div>
+                    <h3>Procesos radiológicos</h3>
+                    <p>
+                        Organización y seguimiento de estudios
+                        y actividades del área de radiología.
+                    </p>
+                </article>
+
+                <article class="area-card">
+                    <div class="area-number">04 / ADMINISTRACIÓN</div>
+                    <h3>Control operativo</h3>
+                    <p>
+                        Herramientas para apoyar el seguimiento
+                        de cobros y operaciones administrativas.
+                    </p>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="planes">
+        <div class="container">
+
+            <div class="section-heading">
+                <div class="section-label">Planes LoretoOne</div>
+
+                <h2>Una plataforma que crece contigo.</h2>
+
+                <p>
+                    Comenzamos con Essential y trabajamos en nuevas
+                    alternativas para responder a las necesidades
+                    de instituciones de diferentes dimensiones.
+                </p>
+            </div>
+
+            <div class="plans-grid">
+
+                <article class="plan-card plan-featured">
+                    <div class="plan-status">● Disponible</div>
+
+                    <h3>Essential</h3>
+
+                    <div class="plan-price">
+                        $149 <small>MXN / mes</small>
+                    </div>
+
+                    <p class="plan-description">
+                        Para profesionales e instituciones que buscan
+                        comenzar a organizar sus actividades mediante
+                        una plataforma digital.
+                    </p>
+
+                    <a href="#prueba" class="btn btn-primary">
+                        Conocer la prueba gratuita
+                    </a>
+                </article>
+
+                <article class="plan-card">
+                    <div class="plan-status">En desarrollo</div>
+
+                    <h3>Professional</h3>
+
+                    <div class="plan-price">
+                        <small>Próximamente</small>
+                    </div>
+
+                    <p class="plan-description">
+                        Una propuesta orientada a instituciones
+                        que necesitan ampliar sus herramientas
+                        de gestión y organización.
+                    </p>
+
+                    <div class="plan-coming">
+                        Estamos trabajando en su desarrollo.
+                    </div>
+                </article>
+
+                <article class="plan-card">
+                    <div class="plan-status">En desarrollo</div>
+
+                    <h3>Enterprise</h3>
+
+                    <div class="plan-price">
+                        <small>Próximamente</small>
+                    </div>
+
+                    <p class="plan-description">
+                        Una propuesta dirigida a instituciones
+                        con necesidades operativas y administrativas
+                        de mayor escala.
+                    </p>
+
+                    <div class="plan-coming">
+                        Estamos trabajando en su desarrollo.
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="trial" id="prueba">
+        <div class="container trial-content">
+
+            <div class="section-label">Comienza con Essential</div>
+
+            <h2>Conoce LoretoOne antes de tomar una decisión.</h2>
+
+            <p>
+                Estamos preparando una experiencia de prueba
+                para que puedas explorar la plataforma, conocer
+                sus herramientas y evaluar si se adapta a las
+                necesidades de tu institución.
+            </p>
+
+            <div class="trial-points">
+                <span>14 días de prueba gratuita</span>
+                <span>$149 MXN al mes después del periodo de prueba</span>
+                <span>Podrás cancelar antes del primer cobro</span>
+            </div>
+
+            <a href="/login/" class="btn btn-primary">
+                Ya tengo una cuenta
+            </a>
+
+            <p class="hero-note" style="margin-top:18px;">
+                El registro autónomo y la activación de nuevas pruebas
+                estarán disponibles próximamente.
+            </p>
+
+        </div>
+    </section>
+
+    <section class="section section-alt" id="nosotros">
+        <div class="container">
+
+            <div class="section-heading">
+                <div class="section-label">Preguntas frecuentes</div>
+                <h2>Antes de comenzar.</h2>
+                <p>
+                    Algunas respuestas para conocer mejor
+                    la propuesta de LoretoOne.
+                </p>
+            </div>
+
+            <div class="faq-grid">
+
+                <article class="faq-item">
+                    <h3>¿Qué es LoretoOne?</h3>
+                    <p>
+                        Es una plataforma de gestión diseñada para
+                        apoyar la organización de actividades médicas,
+                        administrativas y operativas de instituciones
+                        de salud.
+                    </p>
+                </article>
+
+                <article class="faq-item">
+                    <h3>¿Cuánto cuesta LoretoOne Essential?</h3>
+                    <p>
+                        El precio establecido para Essential es de
+                        $149 MXN mensuales, después del periodo
+                        de prueba gratuita.
+                    </p>
+                </article>
+
+                <article class="faq-item">
+                    <h3>¿Cuánto dura la prueba gratuita?</h3>
+                    <p>
+                        La prueba gratuita tendrá una duración
+                        de 14 días desde la activación de la cuenta.
+                    </p>
+                </article>
+
+                <article class="faq-item">
+                    <h3>¿Puedo cancelar?</h3>
+                    <p>
+                        La contratación estará diseñada para que
+                        el usuario pueda cancelar antes del primer
+                        cobro, de acuerdo con las condiciones
+                        que se habiliten al lanzar el servicio.
+                    </p>
+                </article>
+
+                <article class="faq-item">
+                    <h3>¿LoretoOne seguirá evolucionando?</h3>
+                    <p>
+                        Sí. La plataforma se encuentra en desarrollo
+                        continuo. Professional y Enterprise son
+                        parte de la hoja de ruta del producto.
+                    </p>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<footer class="footer">
+    <div class="container">
+
+        <div class="footer-content">
+
+            <a href="/" class="brand">
+                <span class="brand-mark">L</span>
+                <span>Loreto<span>One</span></span>
+            </a>
+
+            <p>
+                Tecnología y desarrollo para el sector salud.
+            </p>
+
+            <div class="footer-links">
+                <a href="#problemas">Acerca de la plataforma</a>
+                <a href="/login/">Acceso</a>
+            </div>
+
+        </div>
+
+        <p class="disclaimer">
+            © 2026 Loreto Labs. LoretoOne. Todos los derechos reservados.
+            La disponibilidad de funciones puede variar según la versión
+            de la plataforma.
+        </p>
 
     </div>
+</footer>
 
 </body>
 </html>
